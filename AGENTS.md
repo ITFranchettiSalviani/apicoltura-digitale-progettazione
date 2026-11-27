@@ -17,11 +17,11 @@ This is an **IoT beekeeping monitoring system** (Apicoltura Digitale) developed 
 ## Architecture
 
 ### Hardware Layer (ESP32-CAM)
-- **Sensors:**
-  - SHT21/HTU21D: Temperature and humidity (I2C on GPIO14/15)
-  - DS18B20: Internal temperature (1-Wire on GPIO2)
-  - HX711 + Load Cell: Hive weight measurement (GPIO12/13)
-  - INMP441/KY-038: Audio monitoring (GPIO12)
+- **Sensors (ESP32-WROOM-32, active sketch):**
+  - SHT21/HTU21D: Temperature and humidity (SDA GPIO21, SCL GPIO22)
+  - DS18B20: Internal temperature (1-Wire on GPIO27)
+  - HX711 + Load Cell: Hive weight measurement (DOUT GPIO32, SCK GPIO33)
+  - Analog microphone test: GPIO34 (ADC1, optional and currently commented out)
   - HW-038: Water level detection
   - ESP32-CAM: Visual monitoring of hive entrance
 

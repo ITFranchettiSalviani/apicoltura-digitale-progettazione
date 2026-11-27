@@ -1,4 +1,4 @@
-// ESP32-CAM - Main Controller Sistema Monitoraggio Arnia
+// ESP32-WROOM-32 - Main Controller Sistema Monitoraggio Arnia
 // ============================================================================
 
 // adding url https://jihulab.com/esp-mirror/espressif/arduino-esp32.git
@@ -48,8 +48,7 @@ WebServer deviceWebServer(80);
 // VARIABILI DEVICE
 // ============================================================================
 char deviceMacAddress[18] = "";
-// GPIO4 e' assegnato all'HX711 come clock. Disabilitiamo il LED di stato
-// onboard per evitare impulsi spurii sul sensore peso.
+// Non usiamo il LED integrato: il GPIO a cui e' collegato varia fra schede.
 int ledPin = -1;
 
 // ============================================================================

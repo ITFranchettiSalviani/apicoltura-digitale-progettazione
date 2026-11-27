@@ -8,10 +8,8 @@
 #include "SensorValidation.h"
 
 // --- CONFIGURAZIONE HARDWARE ---
-// GPIO15 e' preferibile a GPIO2 su ESP32-CAM per il bus 1-Wire:
-// il pull-up del DS18B20 mantiene il pin alto al boot, condizione compatibile
-// con la logica di strap di MTDO/GPIO15.
-#define ONE_WIRE_BUS 15
+// GPIO27 e' un I/O ordinario, senza funzioni di strap o flash sul WROOM-32.
+#define ONE_WIRE_BUS 27
 
 static OneWire oneWire(ONE_WIRE_BUS);
 static DallasTemperature sensors(&oneWire);

@@ -10,11 +10,9 @@
 // ============================================================================
 // CONFIGURAZIONE HARDWARE
 // ============================================================================
-// Su ESP32-CAM evitiamo GPIO12 perche' un pull-up esterno puo' alterare
-// i pin di strap al reset. GPIO13/GPIO14 sono la coppia I2C meno problematica
-// se non si usa la microSD.
-#define I2C_SDA 13
-#define I2C_SCL 14
+// Wire puo' instradare I2C su GPIO ordinari; 21/22 evitano i pin di strap.
+#define I2C_SDA 21
+#define I2C_SCL 22
 
 static Adafruit_HTU21DF sht21 = Adafruit_HTU21DF();
 

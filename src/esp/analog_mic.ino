@@ -1,6 +1,6 @@
 /*#include "arduinoFFT.h"
 
-#define SENSOR_PIN 4          
+#define SENSOR_PIN 34          // ADC1, ingresso analogico compatibile con Wi-Fi
 #define SAMPLES 512           
 #define SAMPLING_FREQUENCY 2000.0 // Nota il .0 per renderlo double
 

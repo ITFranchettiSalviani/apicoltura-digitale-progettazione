@@ -52,12 +52,9 @@ static bool nvs_load_hx711_calibration(float* outCal, long* outTare) {
 // ============================================================================
 // CONFIGURAZIONE HARDWARE
 // ============================================================================
-// Profilo ESP32-CAM senza microSD:
-// - DOUT su GPIO2: in esecuzione normale il pin e' ignorato dal boot da flash,
-//   ma in modalita' download puo' richiedere di scollegare HX711 durante il flash.
-// - SCK su GPIO4: pin valido ma condiviso con il LED flash onboard.
-const int HX711_DOUT_PIN = 2;
-const int HX711_SCK_PIN = 4;
+// GPIO32/33 sono I/O ordinari sul WROOM-32 e non interferiscono col boot.
+const int HX711_DOUT_PIN = 32;
+const int HX711_SCK_PIN = 33;
 
 // ============================================================================
 // OGGETTO HX711_ADC
@@ -125,9 +122,9 @@ void setup_hx711() {
 
   if (LoadCell.getTareTimeoutFlag()) {
     Serial.println("  ! TIMEOUT: Controlla cablaggio HX711");
-    Serial.println("    DOUT -> GPIO 2");
-    Serial.println("    SCK  -> GPIO 4");
-    Serial.println("    VCC  -> 3.3V (consigliato con ESP32-CAM)");
+    Serial.println("    DOUT -> GPIO 32");
+    Serial.println("    SCK  -> GPIO 33");
+    Serial.println("    VCC  -> 3.3V (livelli logici compatibili con ESP32)");
     Serial.println("    GND  -> GND");
     _hx711_inizializzato = false;
     return;
